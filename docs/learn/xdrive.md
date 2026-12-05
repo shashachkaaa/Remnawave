@@ -15,7 +15,7 @@ XDRIVE – отдельный транспорт: `"network": "xdrive"` и бл�
 
 :::info Поддержка в панели
 
-Официальная сборка Remnawave пока отклоняет профили с `xdrive` («Invalid network type»). Поддержка XDRIVE есть в сборке из форка `shashachkaaa/RemnawaveBackend`. Как поставить эту сборку, описано в [шаге 1](#step-1).
+Официальная сборка Remnawave пока отклоняет профили с `xdrive` («Invalid network type»). Поддержка XDRIVE есть в сборке из форка `shashachkaaa/RemnawaveBackend` (версии `*-xdrive.*`). Установка на новый сервер и переход с официальной сборки описаны в [шаге 1](#step-1).
 
 :::
 
@@ -42,15 +42,70 @@ XDRIVE – отдельный транспорт: `"network": "xdrive"` и бл�
 
 :::
 
-## Шаг 1. Обновите панель {#step-1}
+## Шаг 1. Панель с поддержкой XDRIVE {#step-1}
 
-Обновляется только образ панели. База данных, `.env`, ноды и пользователи остаются как есть: миграций БД в этой сборке нет, и вернуться на официальный образ можно в любой момент.
+Образ панели собирается в GitHub Actions форка и публикуется как `ghcr.io/shashachkaaa/remnawave-backend`.
 
-### Вариант А. Образ из GitHub Actions (рекомендуется)
+| Тег               | Что это                                                                                               |
+| ----------------- | ----------------------------------------------------------------------------------------------------- |
+| `latest`          | Последняя сборка из `main`.                                                                           |
+| `3.4.11-xdrive.1` | Конкретная версия: `<версия основного Remnawave>-xdrive.<номер нашей сборки>`. Она же видна в панели. |
+| `sha-<коммит>`    | Сборка конкретного коммита.                                                                           |
 
-1. В репозитории `shashachkaaa/RemnawaveBackend` откройте **Actions → Build Fork Image (GHCR) → Run workflow** и выберите ветку `main`. Если панель на ARM, выберите платформу `linux/arm64`. Образ также пересобирается сам при каждом пуше в `main`.
-2. Когда сборка закончится, откройте **Packages → remnawave-backend → Package settings** и сделайте пакет публичным. Можно оставить его приватным, но тогда на сервере нужен вход: `docker login ghcr.io` с GitHub-токеном с правом `read:packages`.
-3. На сервере панели замените образ:
+Чтобы пересобрать образ, откройте в форке **Actions → Build Fork Image (GHCR) → Run workflow**, ветка `main`. Для панели на ARM выберите `linux/arm64`. При пуше в `main` образ пересобирается сам.
+
+:::tip Доступ к образу
+
+Новый пакет в GHCR по умолчанию приватный. Сделайте его публичным: **профиль GitHub → Packages → remnawave-backend → Package settings → Change visibility → Public**. Иначе перед `docker compose pull` на каждом сервере выполните `docker login ghcr.io -u <логин GitHub>` с токеном, у которого есть право `read:packages`.
+
+:::
+
+### Новый сервер {#new-server}
+
+Шаги те же, что в [официальной установке](/install/remnawave-panel), но файлы берутся из форка: в его `docker-compose-prod.yml` уже прописан образ с XDRIVE.
+
+1. Установите Docker:
+
+```bash
+sudo curl -fsSL https://get.docker.com | sh
+```
+
+2. Скачайте `docker-compose.yml` и `.env`:
+
+```bash title="Файлы панели из форка"
+mkdir -p /opt/remnawave && cd /opt/remnawave
+curl -o docker-compose.yml https://raw.githubusercontent.com/shashachkaaa/RemnawaveBackend/refs/heads/main/docker-compose-prod.yml
+curl -o .env https://raw.githubusercontent.com/shashachkaaa/RemnawaveBackend/refs/heads/main/.env.sample
+```
+
+3. Сгенерируйте секреты и пароль Postgres:
+
+```bash title="Секреты"
+sed -i "s/^APP_SECRET=.*/APP_SECRET=$(openssl rand -hex 64)/" .env
+sed -i "s/^METRICS_PASS=.*/METRICS_PASS=$(openssl rand -hex 64)/" .env
+sed -i "s/^WEBHOOK_SECRET_HEADER=.*/WEBHOOK_SECRET_HEADER=$(openssl rand -hex 64)/" .env
+pw=$(openssl rand -hex 24) && sed -i "s/^POSTGRES_PASSWORD=.*/POSTGRES_PASSWORD=$pw/" .env && sed -i "s|^\(DATABASE_URL=\"postgresql://postgres:\)[^\@]*\(@.*\)|\1$pw\2|" .env
+```
+
+4. Укажите домены панели в `.env`: `nano .env`.
+   - `FRONT_END_DOMAIN=panel.example.com`
+   - `SUB_PUBLIC_DOMAIN=panel.example.com/api/sub`
+
+5. Запустите контейнеры:
+
+```bash
+docker compose up -d && docker compose logs -f -t
+```
+
+6. Настройте обратный прокси по [официальной инструкции](/install/reverse-proxies/). Панель слушает только `127.0.0.1:3000`, наружу её открывает прокси.
+
+7. Откройте `https://panel.example.com` и создайте администратора. В разделе с информацией о панели должна отображаться версия `3.4.11-xdrive.1` или новее.
+
+8. Установите ноду по [официальной инструкции](/install/remnawave-node): образ ноды стандартный, `remnawave/node:latest`. Затем проверьте версию Xray на ноде ([шаг 2](#step-2)).
+
+### Уже установленная панель {#existing-panel}
+
+Меняется только образ. База данных, `.env`, ноды и пользователи остаются как есть: миграций БД в этой сборке нет.
 
 ```bash title="Переход на сборку с XDRIVE"
 cd /opt/remnawave
@@ -59,23 +114,22 @@ sed -i 's#image: remnawave/backend:.*#image: ghcr.io/shashachkaaa/remnawave-back
 docker compose pull && docker compose down && docker compose up -d && docker compose logs -f -t
 ```
 
-### Вариант Б. Сборка прямо на сервере
+### Сборка прямо на сервере (без GHCR) {#local-build}
 
 ```bash title="Локальная сборка образа"
 git clone -b main https://github.com/shashachkaaa/RemnawaveBackend.git /opt/remnawave-src
 cd /opt/remnawave-src && docker build -t remnawave-backend:xdrive .
 
 cd /opt/remnawave
-cp docker-compose.yml docker-compose.yml.bak
-sed -i 's#image: remnawave/backend:.*#image: remnawave-backend:xdrive#' docker-compose.yml
+sed -i 's#image: .*remnawave[/-]backend:.*#image: remnawave-backend:xdrive#' docker-compose.yml
 docker compose down && docker compose up -d && docker compose logs -f -t
 ```
 
-Сборка занимает заметное время и память. На слабом сервере удобнее вариант А.
+Сборка занимает заметное время и память. На слабом сервере удобнее образ из GHCR.
 
 ### Обновления и откат
 
-- **Обновление.** Влейте свежий `remnawave/backend` в форк и пересоберите образ, затем на сервере: `docker compose pull && docker compose up -d`. Для варианта Б: `git pull` и `docker build` заново.
+- **Обновление.** Влейте свежий `remnawave/backend` в форк и поднимите версию в `package.json`, например до `3.4.12-xdrive.1`. После пуша в `main` образ соберётся сам. На сервере: `docker compose pull && docker compose up -d`.
 - **Откат.** Верните `image: remnawave/backend:3` или восстановите `docker-compose.yml.bak` и выполните `docker compose pull && docker compose up -d`. Профили с `xdrive` официальная сборка снова начнёт отклонять, поэтому сначала уберите такие инбаунды.
 
 ## Шаг 2. Обновите Xray-core на ноде {#step-2}
