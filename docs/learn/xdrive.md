@@ -56,7 +56,7 @@ XDRIVE – отдельный транспорт: `"network": "xdrive"` и бл�
 
 :::tip Доступ к образу
 
-Новый пакет в GHCR по умолчанию приватный. Сделайте его публичным: **профиль GitHub → Packages → remnawave-backend → Package settings → Change visibility → Public**. Иначе перед `docker compose pull` на каждом сервере выполните `docker login ghcr.io -u <логин GitHub>` с токеном, у которого есть право `read:packages`.
+Образ `ghcr.io/shashachkaaa/remnawave-backend` публичный, `docker login` не нужен. Если в другом форке `docker compose pull` отвечает `denied` или `unauthorized`, пакет приватный. Сделайте его публичным: **профиль GitHub → Packages → remnawave-backend → Package settings → Change visibility → Public**. Либо выполните на сервере `docker login ghcr.io -u <логин GitHub>` с токеном, у которого есть право `read:packages`.
 
 :::
 
