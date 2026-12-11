@@ -3,13 +3,13 @@ sidebar_position: 2
 title: Separate server
 ---
 
-Separate server installation means that you will install subscription page on a different server from Remnawave Panel.
+Separate server installation means that you will install subscription page on a different server from Wardwave Panel.
 
 ## Step 1 - Prepare .env file {#step-1}
 
 :::warning
 
-Make this changes on the server where Remnawave Panel is installed.
+Make this changes on the server where Wardwave Panel is installed.
 
 :::
 
@@ -25,7 +25,7 @@ Change `SUB_PUBLIC_DOMAIN` to your subscription page domain name. Domain name mu
 SUB_PUBLIC_DOMAIN=subscription.domain.com
 ```
 
-Don't forget to restart Remnawave Panel container:
+Don't forget to restart Wardwave Panel container:
 
 ```bash
 cd /opt/remnawave && docker compose down remnawave && docker compose up -d && docker compose logs -f
@@ -54,7 +54,7 @@ mkdir -p /opt/remnawave/subscription && cd /opt/remnawave/subscription && nano d
 ```yaml title="docker-compose.yml file content"
 services:
     remnawave-subscription-page:
-        image: remnawave/subscription-page:latest
+        image: ghcr.io/shashachkaaa/wardwave-subscription-page:latest
         container_name: remnawave-subscription-page
         hostname: remnawave-subscription-page
         restart: always
@@ -78,7 +78,7 @@ Now create .env file:
 mkdir -p /opt/remnawave/subscription && cd /opt/remnawave/subscription && nano .env
 ```
 
-Create API token in Remnawave dashboard. Remnawave Settings → API Tokens.
+Create API token in Wardwave dashboard. Wardwave Settings → API Tokens.
 
 Paste the following content into the .env file:
 
@@ -98,7 +98,7 @@ Replace `remnawave.panel.com` with your panel domain name.
 ```bash title=".env file"
 APP_PORT=3010
 
-### Remnawave Panel URL, can be http://remnawave:3000 or https://panel.example.com
+### Wardwave Panel URL, can be http://remnawave:3000 or https://panel.example.com
 REMNAWAVE_PANEL_URL=https://panel.example.com
 REMNAWAVE_API_TOKEN=API_TOKEN_FROM_REMNAWAVE
 
@@ -111,7 +111,7 @@ MARZBAN_LEGACY_LINK_ENABLED=false
 MARZBAN_LEGACY_SECRET_KEY=
 
 
-# If you use "Caddy with security" addon, you can place here X-Api-Key, which will be applied to requests to Remnawave Panel.
+# If you use "Caddy with security" addon, you can place here X-Api-Key, which will be applied to requests to Wardwave Panel.
 CADDY_AUTH_API_TOKEN=
 
 # If you use Cloudflare Zero Trust to protect your panel, please use this variables to bypass the security.
@@ -156,7 +156,7 @@ docker compose up -d && docker compose logs -f
 
 :::danger
 
-Remnawave and its components **does not support being server on a sub-path**. (e.g. `location /subscription {`)
+Wardwave and its components **does not support being server on a sub-path**. (e.g. `location /subscription {`)
 
 It has to be served on the root path of a domain or subdomain.
 
@@ -257,7 +257,7 @@ The subscription page will be available at `https://subdomain.panel.com/<shortUu
 
 ## Configuring subscription page (optional) {#customization}
 
-You can customize the subscription page in the Subpage Builder in Remnawave Dashboard. This allows you to:
+You can customize the subscription page in the Subpage Builder in Wardwave Dashboard. This allows you to:
 
 - Add support for different VPN apps
 - Customize text and instructions in multiple languages

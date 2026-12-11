@@ -7,8 +7,8 @@ import { ScalarOptions } from '@scalar/docusaurus'
 const config: Config = {
     title: 'Wardwave Documentation',
     tagline: 'Wardwave Documentation',
-    favicon: 'img/favicon.ico',
-    url: 'https://docs.rw',
+    favicon: 'img/logo.svg',
+    url: process.env.WARDWAVE_DOCS_URL || 'https://shashachkaaa.github.io',
     baseUrl: '/',
     organizationName: 'shashachkaaa',
     projectName: 'Wardwave',
@@ -160,7 +160,7 @@ const config: Config = {
             logo: {
                 alt: 'Wardwave Logo',
                 src: 'img/logo.svg',
-                href: 'https://docs.rw'
+                href: '/'
             },
             items: [
                 {

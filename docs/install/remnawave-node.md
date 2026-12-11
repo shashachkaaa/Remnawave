@@ -1,16 +1,16 @@
 ---
 sidebar_position: 4
-title: Remnawave Node
+title: WardNode
 ---
 
 import InstallDocker from '/docs/partials/\_install_docker.md';
 
-# Remnawave Node
+# WardNode
 
-Remnawave Node is a lightweight container that includes Xray-core.
+WardNode is a lightweight container that includes Xray-core.
 
 :::note
-Remnawave Panel does not include Xray-core, so you need to install Remnawave Node on a separate server to use all features of Remnawave.
+Wardwave Panel does not include Xray-core, so you need to install WardNode on a separate server to use all features of Wardwave.
 :::
 
 <InstallDocker />
@@ -27,7 +27,7 @@ Navigate to `Nodes` -> `Management` and click `+` button to add a new node.
 
 Fill out the form.
 
-Pay attention to `Node Port` field. It will be used by Remnawave Node to listen internal API requests from Remnawave Panel. It won't be used any other way.
+Pay attention to `Node Port` field. It will be used by WardNode to listen internal API requests from Wardwave Panel. It won't be used any other way.
 
 Click on `Copy docker-compose.yml` button to copy the configuration to your clipboard.
 
@@ -80,7 +80,7 @@ services:
     remnanode:
         container_name: remnanode
         hostname: remnanode
-        image: remnawave/node:latest
+        image: ghcr.io/shashachkaaa/wardnode:latest
         restart: always
         network_mode: host
         environment:
@@ -140,7 +140,7 @@ services:
     remnanode:
         container_name: remnanode
         hostname: remnanode
-        image: remnawave/node:latest
+        image: ghcr.io/shashachkaaa/wardnode:latest
         restart: always
         network_mode: host
         environment:
@@ -217,7 +217,7 @@ Add the following to the `docker-compose.yml` file:
 
 ```yaml
 remnawave:
-  image: remnawave/backend:latest
+  image: ghcr.io/shashachkaaa/wardwave-backend:latest
   container_name: 'remnawave'
   hostname: remnawave
   restart: always

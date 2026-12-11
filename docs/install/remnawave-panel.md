@@ -1,15 +1,28 @@
 ---
 sidebar_position: 2
-title: Remnawave Panel
+title: Wardwave Panel
 ---
 
 import InstallDocker from '/docs/partials/\_install_docker.md';
 
-# Remnawave Panel
+# Wardwave Panel
 
-Remnawave Panel is the main component of Remnawave. It is used to manage users, nodes, subscriptions, and more.
+Wardwave Panel is the main component of Wardwave. It is used to manage users, nodes, subscriptions, and more.
 
 <InstallDocker />
+
+## Wardwave installer
+
+For a fresh installation with Docker Compose already available, download and review the installer, then run it with your panel domain:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/shashachkaaa/WardwaveBackend/main/install.sh -o install.sh
+bash install.sh panel.example.com
+```
+
+This creates `/opt/wardwave` with generated credentials and starts the panel. Set up HTTPS on your reverse proxy separately. Existing installations must migrate manually.
+
+The manual steps below retain the original internal service and volume names for compatibility.
 
 ## Step 1 – Download required files
 
@@ -20,7 +33,7 @@ mkdir /opt/remnawave && cd /opt/remnawave
 Download [`docker-compose.yml`][compose-file] and [`.env.sample`][env-file] by running these commands:
 
 ```bash title="Get docker-compose.yml and .env.sample files"
-curl -o docker-compose.yml https://raw.githubusercontent.com/remnawave/backend/refs/heads/main/docker-compose-prod.yml && curl -o .env https://raw.githubusercontent.com/remnawave/backend/refs/heads/main/.env.sample
+curl -o docker-compose.yml https://raw.githubusercontent.com/shashachkaaa/WardwaveBackend/refs/heads/main/docker-compose-prod.yml && curl -o .env https://raw.githubusercontent.com/shashachkaaa/WardwaveBackend/refs/heads/main/.env.sample
 ```
 
 ## Step 2 – Configure the .env file
@@ -64,19 +77,19 @@ docker compose up -d && docker compose logs -f -t
 
 After a few seconds, you should see output similar to this:
 
-![Remnawave Panel](/install/panel_up.webp)
+![Wardwave Panel](/install/panel_up.webp)
 
 ## Next Steps
 
 :::danger
-A reverse proxy is required to run Remnawave Panel properly.
+A reverse proxy is required to run Wardwave Panel properly.
 
-Do not expose the services to the public internet. Use only `127.0.0.1` for Remnawave services.
+Do not expose the services to the public internet. Use only `127.0.0.1` for Wardwave services.
 :::
 
 You can now proceed to reverse proxy installation.
 
 <Button label="Reverse Proxy Installation" link="/install/reverse-proxies/" variant="secondary" size="md" outline style={{ marginBottom: '1rem' }} />
 
-[compose-file]: https://raw.githubusercontent.com/remnawave/backend/refs/heads/main/docker-compose-prod.yml
-[env-file]: https://raw.githubusercontent.com/remnawave/backend/refs/heads/main/.env.sample
+[compose-file]: https://raw.githubusercontent.com/shashachkaaa/WardwaveBackend/refs/heads/main/docker-compose-prod.yml
+[env-file]: https://raw.githubusercontent.com/shashachkaaa/WardwaveBackend/refs/heads/main/.env.sample
