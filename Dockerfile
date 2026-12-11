@@ -12,6 +12,6 @@ COPY build /app/docs
 
 COPY Caddyfile /etc/caddy/Caddyfile
 
-EXPOSE ${PORT:-80}
+EXPOSE 8080
 
 CMD ["caddy", "run", "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile"]

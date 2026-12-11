@@ -160,7 +160,7 @@ const config: Config = {
             logo: {
                 alt: 'Wardwave Logo',
                 src: 'img/logo.svg',
-                href: '/'
+                href: '/overview/quick-start'
             },
             items: [
                 {

@@ -8,7 +8,7 @@ export default function Logo(props: React.ComponentProps<'a'>) {
     const { ...propsRest } = props
 
     return (
-        <Link className={styles.logoLink} to="/" {...propsRest}>
+        <Link className={styles.logoLink} to="/overview/quick-start" {...propsRest}>
             <div className={styles.logoContainer}>
                 <RemnawaveLogo className={styles.logoImage} />
                 <div className={styles.logoText}>
