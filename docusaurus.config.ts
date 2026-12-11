@@ -11,7 +11,7 @@ const config: Config = {
     url: 'https://docs.rw',
     baseUrl: '/',
     organizationName: 'shashachkaaa',
-    projectName: 'panel',
+    projectName: 'Wardwave',
     onBrokenLinks: 'throw',
     onBrokenMarkdownLinks: 'warn',
 
@@ -180,7 +180,7 @@ const config: Config = {
                     position: 'left'
                 },
                 {
-                    href: 'https://github.com/remnawave',
+                    href: 'https://github.com/shashachkaaa/Wardwave',
                     label: 'GitHub',
                     position: 'left'
                 }
