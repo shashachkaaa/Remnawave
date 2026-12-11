@@ -3,18 +3,18 @@
     <img src="https://cdn.docs.rw/logos/logo.svg" alt="Logo" width="160" height="160">
   </a>
 
-  <h1 align="center">Remnawave</h3>
+  <h1 align="center">Wardwave</h1>
 
   <p align="center">
-    A powerful proxy management tool, built on top of Xray-core, with a focus on simplicity and ease of use.
+    Wardwave is a fork of Remnawave for managing proxy infrastructure built on Xray-core.
     <br />
     <p align="center">
     <a href="https://docs.rw">
         <img src="https://img.shields.io/badge/Get%20Started-%E2%86%92-0969da?style=for-the-badge&labelColor=0969da&color=0969da" alt="Get Started" width="200" height="auto">
     </a>
     </p>
-    <a href="https://github.com/remnawave/panel/releases">
-      <img src="https://img.shields.io/github/v/release/remnawave/panel?label=Latest%20release&style=social" alt="Latest release">
+    <a href="https://github.com/shashachkaaa/WardwaveBackend/releases">
+      <img src="https://img.shields.io/github/v/release/shashachkaaa/WardwaveBackend?label=Latest%20release&style=social" alt="Latest release">
     </a>
     <a href="https://github.com/remnawave/panel/stargazers">
       <img src="https://img.shields.io/github/stars/remnawave?style=social" alt="Stars">
@@ -34,3 +34,8 @@
     <img src="https://img.shields.io/badge/Join%20community-Telegram-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Join community on Telegram" width="220" height="auto">
   </a>
 </p>
+
+
+## Upstream attribution
+
+Wardwave is based on [Remnawave](https://github.com/remnawave). The original authors, copyright notices and license remain credited.
