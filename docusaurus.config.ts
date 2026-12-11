@@ -5,12 +5,12 @@ import { themes as prismThemes } from 'prism-react-renderer'
 import { ScalarOptions } from '@scalar/docusaurus'
 
 const config: Config = {
-    title: 'Remnawave Documentation',
-    tagline: 'Remnawave Documentation',
+    title: 'Wardwave Documentation',
+    tagline: 'Wardwave Documentation',
     favicon: 'img/favicon.ico',
     url: 'https://docs.rw',
     baseUrl: '/',
-    organizationName: 'remnawave',
+    organizationName: 'shashachkaaa',
     projectName: 'panel',
     onBrokenLinks: 'throw',
     onBrokenMarkdownLinks: 'warn',
@@ -68,11 +68,11 @@ const config: Config = {
                     showLastUpdateAuthor: false,
                     showLastUpdateTime: false,
                     sidebarPath: './sidebars.ts',
-                    editUrl: 'https://github.com/remnawave/panel/tree/main'
+                    editUrl: 'https://github.com/shashachkaaa/Wardwave/tree/main'
                 },
                 // blog: {
                 //     showReadingTime: true,
-                //     editUrl: 'https://github.com/remnawave/panel/tree/main'
+                //     editUrl: 'https://github.com/shashachkaaa/Wardwave/tree/main'
                 // },
                 blog: false,
                 theme: {
@@ -112,10 +112,10 @@ const config: Config = {
                     orderRequiredPropertiesFirst: true,
                     searchHotKey: 'k',
                     metaData: {
-                        title: 'Remnawave API Specification',
-                        description: 'Remnawave API Specification',
-                        ogDescription: 'Remnawave API Specification',
-                        ogTitle: 'Remnawave API Specification'
+                        title: 'Wardwave API Specification',
+                        description: 'Wardwave API Specification',
+                        ogDescription: 'Wardwave API Specification',
+                        ogTitle: 'Wardwave API Specification'
                     },
                     hideTestRequestButton: true,
                     customCss: `a[href="https://www.scalar.com"][target="_blank"] {
@@ -156,9 +156,9 @@ const config: Config = {
             }
         },
         navbar: {
-            title: 'Remnawave',
+            title: 'Wardwave',
             logo: {
-                alt: 'Remnawave Logo',
+                alt: 'Wardwave Logo',
                 src: 'img/logo.svg',
                 href: 'https://docs.rw'
             },
